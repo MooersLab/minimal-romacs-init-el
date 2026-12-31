@@ -3,8 +3,9 @@
 
 # Initialization file for Romacs to make it look like GNU Emacs 
 
-Please note that this configuration focused on writing research papers.
-It supports both activities with Org mode and \LaTeX.
+This configuration focuses on writing research papers more than coding.
+It supports both activities with Org mode and LaTeX.
+It includes my [latex-babel]() package that supports literate programming in LaTeX.
 
 I am not aware of any publishers that accept manuscripts written in Org.
 You must upload a TeX file exported from Org mode.
@@ -24,7 +25,7 @@ I can tolerate switching between Org mode and LaTeX.
 In a certain sense, working in these two kinds of documents keeps that work separated and more isolated.
 I like that because I want to focus on one thing at a time without distraction.
 
-I deploy James Cherti's [minimal-emacs](https://github.com/jamescherti/minimal-emacs.d) for [romacs](https://github.com/romacs-org/romacs).
+I deployed James Cherti's [minimal-emacs](https://github.com/jamescherti/minimal-emacs.d), after adapting it for [Romacs](https://github.com/romacs-org/romacs).
 
 Romacs is a rewrite of Emacs; it replaces Emacs's C and C++ core with Rust.
 Romacs includes some built-in features that required external packages with GNU Emacs.
