@@ -127,6 +127,11 @@
 ;; Enable `auto-save-mode' to prevent data loss. Use `recover-file' or
 ;; `recover-session' to restore unsaved changes.
 (setq auto-save-default t)
+;; [romacs 2026-12-31] Create the folder that holds the auto-save files.
+;; base-settings.el does this only when auto-save is already on, and romacs
+;; starts with it off.
+(with-file-modes #o700
+  (make-directory (file-name-directory auto-save-list-file-prefix) t))
 
 ;; Trigger an auto-save after 300 keystrokes
 (setq auto-save-interval 300)
