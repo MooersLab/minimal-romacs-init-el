@@ -1,0 +1,21 @@
+# Ignore everything in this folder except the files of the configuration.
+# romacs and its packages write databases, histories, and other private files
+# here, and new packages add more. This list keeps out files not yet known.
+# To add a file of your own to the repository, add a line for it below.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/init.el
+!/base-settings.el
+!/post-init.el
+!/custom-vars.el
+!/private-post-init.el.example
+!/compat/
+
+# Generated files inside the folders that are kept
+*.elc
+*~
+\#*\#
+.\#*
+.DS_Store
