@@ -7,23 +7,22 @@ Please note that this configuration focused on writing research papers.
 It supports both activities with Org mode and \LaTeX.
 
 I am not aware of any publishers that accept manuscripts written in Org.
-You are forced to upload a TeX file exported from Org mode.
-These exported files often contain a lot of excess LaTeX cruft that must be manually deleted to be accepted by publishers' manuscript submission software.
+You must upload a TeX file exported from Org mode.
+These exported files often contain excess LaTeX cruft that must be manually deleted for publishers' manuscript submission software to accept them.
 This is an error-prone process.
 
-Often publishers insist that you use their LaTeX template, so exporting from Org mode involves the extra pain of copying and pasting paragraphs one at a time from the exported text file to the publisher's \LaTeX template.
-It seems to me that it is simpler to write the manuscript in \LaTeX from the beginning.
-There hasn't really been much difference in the amount of hypertext involved in \LaTeX compared to Org mode, so I don't think Org mode has much of an advantage here.
+Publishers often insist that you use their LaTeX template, so exporting from Org mode adds the extra pain of copying and pasting paragraphs one at a time from the exported text file into the publisher's LaTeX template.
+It seems to me that it is simpler to write the manuscript in LaTeX from the beginning.
+There hasn't really been much difference in the amount of hypertext involved in LaTeX compared to Org mode, so I don't think Org mode has much of an advantage here.
 
 In contrast, I use a writing log to record my thinking about my writing project.
-I also include correspondence and all kinds of metadata related to the writing project in the writing log.
+I also include correspondence and other metadata related to the writing project in the writing log.
 I think Org-mode is well suited for this kind of activity.
 I have templates for this writing log on MooersLab in both \LaTeX and Org-mode.
 
-I can tolerate switching between Org mode and \LaTeX.
+I can tolerate switching between Org mode and LaTeX.
 In a certain sense, working in these two kinds of documents keeps that work separated and more isolated.
 I like that because I want to focus on one thing at a time without distraction.
-
 
 I deploy James Cherti's [minimal-emacs](https://github.com/jamescherti/minimal-emacs.d) for [romacs](https://github.com/romacs-org/romacs).
 
@@ -49,21 +48,24 @@ The menu bar is still buggy.
 
 There are no Romacs pull-down menus on the system toolbar in macOS.
 Nonetheless, you can still access the wonders of the anju package via pop-up menus activated with a mouse click in a buffer.
-Essentially, I have recreated my Emacs home environment inside of Romacs to make it feel like the Gnu Emacs that I love while enjoying the enhanced speed of Romacs.
+Essentially, I have recreated my Emacs home environment inside Romacs to feel like the GNU Emacs I love while enjoying Romacs's enhanced speed.
 I am posting these files to save others time.
 
-If you want a truly fresh restart with Emacs, I recommend focusing first on what is already built into Romacs.
+If you want a truly fresh restart with Emacs, I recommend focusing first on what Romacs already includes.
+For example, it has a built-in Chromium web browser, so you can finally enjoy YouTube videos inside an Emacs buffer without installing extra software.
+It has a great built-in PDF reader.
+It has a built-in version of tree sitter.
 You might find that you will not need to import that many packages to support your existing workflows
 
 
 # Demonstrations
 
-I recorded these GIFs in romacs with the configuration in this repository.
+I recorded these GIFs in Romacs with the configuration in this repository.
 
 ## Moorhen beside an org-mode file
 
-[Moorhen](https://moorhen.org) displays the crystal structure of T4 lysozyme from Protein Data Bank entry [1LW9](https://www.rcsb.org/structure/1LW9) in the built-in browser of Romacs.
-Dragging with the mouse rotates the model.
+[Moorhen](https://moorhen.org) displays the crystal structure of T4 lysozyme from Protein Data Bank entry [1LW9](https://www.rcsb.org/structure/1LW9) in Romacs' built-in browser.
+Click the molecule and drag with the mouse to rotate the model.
 The browser needs the `--with-cef` option in the installation command below.
 Moorhen is a separate program and is not included in this repository.
 
