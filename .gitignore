@@ -12,6 +12,7 @@
 !/custom-vars.el
 !/private-post-init.el.example
 !/compat/
+!/images/
 
 # Generated files inside the folders that are kept
 *.elc

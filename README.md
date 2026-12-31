@@ -15,6 +15,38 @@ I spent several hours porting my Emacs32 configuration files to Romacs.
 The packages are managed with `use-package` and the built-in `package.el`.
 I am posting these files to save others time.
 
+# Demonstrations
+
+I recorded these GIFs in romacs with the configuration in this repository.
+
+## Moorhen beside an org-mode file
+
+[Moorhen](https://moorhen.org) displays the crystal structure of T4 lysozyme from Protein Data Bank entry [1LW9](https://www.rcsb.org/structure/1LW9) in the built-in browser of romacs.
+Dragging with the mouse rotates the model.
+The browser needs the `--with-cef` option in the installation command below.
+Moorhen is a separate program and is not included in this repository.
+
+![The structure of T4 lysozyme, 1LW9, rotates in Moorhen in the romacs browser beside an org-mode file.](images/moorhen-1lw9.gif)
+
+## Folding the sections of a LaTeX file
+
+`C-c f 1` shows only the sections, and `C-c f 2` adds the subsections.
+`C-c f n` moves to the next heading, `C-c f t` opens or closes one block, and `C-c f a` shows all of the text again.
+
+![The sections and subsections of a LaTeX file are folded and unfolded.](images/latex-folding.gif)
+
+## Inserting a citation
+
+`C-c b` searches the BibTeX library with citar and inserts the chosen citation.
+
+![A citation is found by author name and inserted in an org-mode file.](images/insert-citation.gif)
+
+## Adding a linked note
+
+`M-x autoslip-roam-insert-next-child` suggests the next folgezettel address, creates the child note, and links the parent and child notes to each other.
+
+![Note 1.2b is created as a child of note 1.2, with a link back to its parent.](images/linked-note.gif)
+
 # Installing romacs
 
 I installed romacs with curl as follows:
@@ -56,6 +88,7 @@ A package whose program is missing reports this in the `*Messages*` or `*Warning
 | `custom-vars.el`               | Choices saved by `M-x customize`. romacs rewrites this file.                                 |
 | `compat/`                      | Libraries that romacs left out but some packages still need, mostly copied from GNU Emacs.   |
 | `private-post-init.el.example` | Template for your own private settings. See the next section.                                |
+| `images/`                      | The GIFs shown in this README.                                                               |
 | `.gitignore`                   | Keeps private files and generated files out of the repository.                               |
 
 romacs does not use the `early-init.el`, `pre-init.el`, and other startup files of minimal-emacs.d.
