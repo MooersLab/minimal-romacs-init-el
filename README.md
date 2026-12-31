@@ -87,6 +87,21 @@ These demos are using the [latex-fold-subsection](https://github.com/MooersLab/l
 
 ![A citation is found by author name and inserted in an org-mode file.](images/insert-citation.gif)
 
+## Capturing a DOI from an open PDF
+
+Hold `Control` and `Option`, and drag a box around the DOI in a PDF that is open in romacs.
+[Tesseract](https://github.com/tesseract-ocr/tesseract) reads the box through the [tesseract.el](https://github.com/SebastianMeisel/tesseract.el) package, and the DOI is copied to the clipboard.
+`C-c C-g` then opens its prompt with the DOI already filled in, so there is no need to paste it.
+After you choose the BibTeX file and the folder for the PDF, org-ref adds the BibTeX entry and downloads the PDF if it can find a copy that you may access.
+Tesseract can misread a character, so the DOI is checked against the text of the PDF when the PDF has any.
+A scanned page has no such text, so compare the copied DOI with the page.
+A box without a DOI copies all of the text that it contains.
+This demo needs the `tesseract` program, which `brew install tesseract` installs.
+
+![A box is dragged around the DOI of an open article, and its BibTeX entry and PDF are retrieved.](images/doi-capture.gif)
+
+The article in this demo is by [Mondal and coauthors (2018)](https://doi.org/10.1371/journal.pcbi.1006180) and has a Creative Commons Attribution License.
+
 ## Adding a linked note
 
 `M-x autoslip-roam-insert-next-child` suggests the next folgezettel address, creates the child note, and links the parent and child notes to each other. The package [autoslip-roam](https://github.com/MooersLab/autoslip-roam) implements a folgezettel approach to organizing a zettelkasten. It supports the autogeneration of backlinks. It was inspired by Niklas Luhmann's writings on his use of zettelkastens.
@@ -123,7 +138,7 @@ git clone https://github.com/MooersLab/minimal-romacs-init-el.git ~/.config/roma
 
 Then start romacs by entering `romacs` in the terminal.
 
-The first start needs an internet connection because it installs 279 packages.
+The first start needs an internet connection because it installs 280 packages.
 This took about 4 minutes on my computer.
 Later starts skip this step.
 

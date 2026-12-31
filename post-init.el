@@ -7818,6 +7818,111 @@ Toggle it with \\[my/pdf-toggle-skim].")
             #'TeX-revert-document-buffer))
 
 (message "Finished pdf-tools package configurations.")
+
+
+(message "Started tesseract configurations.")
+;;;; tesseract
+;; Optical character recognition (OCR) with tesseract.el.
+;; https://github.com/SebastianMeisel/tesseract.el
+;; It needs the tesseract program: brew install tesseract
+;; tesseract.el works on image files and on files marked in Dired. It has no
+;; command for a box dragged with the mouse, so `my/ocr-mouse-drag' adds one for
+;; PDFs that are open in pdf-tools. Its DocView commands do not work in romacs,
+;; which has no DocView; compat/doc-view.el only lets the package load.
+(use-package tesseract
+  :vc (:url "https://github.com/SebastianMeisel/tesseract.el" :rev :newest)
+  :commands (tesseract/ocr-image
+             tesseract/dired/marked-to-txt
+             tesseract/dired/combine-marked-to-pdf)
+  :init
+  ;; Use the first folder that has the English data. The tesseract from MacPorts
+  ;; comes without any language, and it can be found before the Homebrew one.
+  (unless (getenv "TESSDATA_PREFIX")
+    (when-let* ((dir (seq-find (lambda (dir)
+                                 (file-exists-p (expand-file-name "eng.traineddata" dir)))
+                               '("/opt/homebrew/share/tessdata"
+                                 "/usr/local/share/tessdata"
+                                 "/opt/local/share/tessdata"))))
+      (setenv "TESSDATA_PREFIX" dir))))
+
+(defun my/ocr-find-doi (text)
+  "Return the first DOI in TEXT, or nil when there is none.
+Tesseract can put a space after a period or a slash, so remove those first."
+  (let ((case-fold-search nil)
+        (text (replace-regexp-in-string
+               " /" "/"
+               (replace-regexp-in-string "\\([./]\\) \\([a-z0-9]\\)" "\\1\\2" text))))
+    (when (string-match "10\\.[0-9]\\{4,9\\}/[^][:space:]\"<>{}]+" text)
+      (replace-regexp-in-string "[.,;:)]+\\'" "" (match-string 0 text)))))
+
+(defun my/ocr-pdf-region (region)
+  "Return the text that tesseract reads in REGION of the current PDF page.
+REGION has the form of the value of the function `pdf-view-active-region'."
+  (require 'tesseract)
+  (let* ((image (make-temp-file "ocr-" nil ".png"))
+         (text-file (concat (file-name-sans-extension image) ".txt")))
+    (unwind-protect
+        (progn
+          ;; Draw the page 3400 pixels wide, which is 400 dpi on letter paper,
+          ;; because small print is hard to read at the size on the screen.
+          (let ((coding-system-for-write 'binary))
+            (write-region (pdf-info-renderpage (car region)
+                                               (/ 3400 (pdf-util-frame-scale-factor))
+                                               :crop-to (cadr region))
+                          nil image nil 'silent))
+          (tesseract/ocr-image (list image))
+          (unless (file-exists-p text-file)
+            (user-error "Tesseract returned no text; run `tesseract --list-langs' in a terminal"))
+          (with-temp-buffer
+            (insert-file-contents text-file)
+            (string-trim (buffer-string))))
+      (dolist (file (list image text-file))
+        (when (file-exists-p file) (delete-file file))))))
+
+(defun my/ocr-mouse-drag (event)
+  "Read the box that is dragged with the mouse in a PDF, starting at EVENT.
+When the box has a DOI, copy only the DOI. Otherwise, copy all of the text.
+The copy goes to the kill ring and to the clipboard. A copied DOI appears
+by itself at the prompt of \\[doi-add-bibtex-entry].
+
+Tesseract misreads some characters. When the PDF has its own text, check the
+DOI against that text, and copy the DOI from the PDF if the two differ. A
+scanned page has no text to check, so compare that DOI with the page."
+  (interactive "@e")
+  (pdf-view-mouse-set-region-rectangle event)
+  (unless (pdf-view-active-region-p)
+    (user-error "Drag a box around the text to read"))
+  (let* ((region (pdf-view-active-region))
+         (text (my/ocr-pdf-region region))
+         (read-doi (my/ocr-find-doi text))
+         (pdf-doi (my/ocr-find-doi
+                   (or (pdf-info-gettext (car region) (cadr region) 'word) "")))
+         (doi (or pdf-doi read-doi)))
+    (when (and (not doi) (string-empty-p text))
+      (user-error "Tesseract found no text in the box"))
+    (kill-new (or doi text))
+    (message "Copied %s: %s%s"
+             (if doi "DOI" "text")
+             (or doi text)
+             (cond ((not doi) "")
+                   ((not pdf-doi) " (not checked, compare it with the page)")
+                   ((equal pdf-doi read-doi) " (matches the PDF text)")
+                   (t (format " (from the PDF text; tesseract read %s)"
+                              (or read-doi "no DOI")))))))
+
+;; Hold Control and Option, and drag a box with the left mouse button.
+(with-eval-after-load 'pdf-view
+  (define-key pdf-view-mode-map [C-M-down-mouse-1] #'my/ocr-mouse-drag))
+
+;; After C-c C-g, the mooerslab package adds a file field to the
+;; entry at the cursor of the current buffer. When that buffer is a PDF instead of
+;; a .bib file, the search for the entry never ends and freezes Emacs.
+(define-advice mooerslab-bibtex-add-file-field-to-entry
+    (:before-while (&rest _) only-in-bibtex)
+  "Return nil outside of BibTeX buffers, so that no file field is added there."
+  (derived-mode-p 'bibtex-mode))
+
+(message "Finished tesseract configurations.")
                                         ; (message "Started pi-coding-agent configurations.")
                                         ; ;; https://github.com/VandeeFeng/pimacs
                                         ; (use-package pi-coding-agent
