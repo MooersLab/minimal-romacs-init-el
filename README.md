@@ -30,7 +30,7 @@ Moorhen is a separate program and is not included in this repository.
 
 ## Folding the sections of a LaTeX file
 
-These demos are using the [atex-fold-subsection](https://github.com/MooersLab/latex-fold-subsection-el) package.
+These demos are using the [latex-fold-subsection](https://github.com/MooersLab/latex-fold-subsection-el) package.
 
 `C-c f 1` shows only the sections, and `C-c f 2` adds the subsections.
 `C-c f n` moves to the next heading, `C-c f t` opens or closes one block, and `C-c f a` shows all of the text again.
@@ -45,7 +45,7 @@ These demos are using the [atex-fold-subsection](https://github.com/MooersLab/la
 
 ## Adding a linked note
 
-`M-x autoslip-roam-insert-next-child` suggests the next folgezettel address, creates the child note, and links the parent and child notes to each other. [autoslip-roam](https://github.com/MooersLab/autoslip-roam) is my implementation of a folgezettel approach to organizing a zettelkasten. It supports the autogeneration of backlinks. It was inspired by Niklas Luhmann's writings on his use of zettelkastens.
+`M-x autoslip-roam-insert-next-child` suggests the next folgezettel address, creates the child note, and links the parent and child notes to each other. The package [autoslip-roam](https://github.com/MooersLab/autoslip-roam) implements a folgezettel approach to organizing a zettelkasten. It supports the autogeneration of backlinks. It was inspired by Niklas Luhmann's writings on his use of zettelkastens.
 
 ![Note 1.2b is created as a child of note 1.2, with a link back to its parent.](images/linked-note.gif)
 
