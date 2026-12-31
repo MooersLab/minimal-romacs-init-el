@@ -1,15 +1,38 @@
-![Version](https://img.shields.io/static/v1?label=romacs-init-el&message=0.1.0&color=brightgreen)
+![Version](https://img.shields.io/static/v1?label=romacs-init-el&message=0.1.1&color=brightgreen)
 ![License: gpl-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)
 
-# Initialization file for Romacs configured for writing research papers
+# Initialization file for Romacs to make it look like GNU Emacs 
+
+Please note that this configuration focused on writing research papers.
+It supports both activities with Org mode and \LaTeX.
+
+I am not aware of any publishers that accept manuscripts written in Org.
+You are forced to upload a TeX file exported from Org mode.
+These exported files often contain a lot of excess LaTeX cruft that must be manually deleted to be accepted by publishers' manuscript submission software.
+This is an error-prone process.
+
+Often publishers insist that you use their LaTeX template, so exporting from Org mode involves the extra pain of copying and pasting paragraphs one at a time from the exported text file to the publisher's \LaTeX template.
+It seems to me that it is simpler to write the manuscript in \LaTeX from the beginning.
+There hasn't really been much difference in the amount of hypertext involved in \LaTeX compared to Org mode, so I don't think Org mode has much of an advantage here.
+
+In contrast, I use a writing log to record my thinking about my writing project.
+I also include correspondence and all kinds of metadata related to the writing project in the writing log.
+I think Org-mode is well suited for this kind of activity.
+I have templates for this writing log on MooersLab in both \LaTeX and Org-mode.
+
+I can tolerate switching between Org mode and \LaTeX.
+In a certain sense, working in these two kinds of documents keeps that work separated and more isolated.
+I like that because I want to focus on one thing at a time without distraction.
+
 
 I deploy James Cherti's [minimal-emacs](https://github.com/jamescherti/minimal-emacs.d) for [romacs](https://github.com/romacs-org/romacs).
 
-Romacs is a rewrite of Emacs, replacing C and C++ with Rust.
-It includes some built-in features that required packages with GNU Emacs.
+Romacs is a rewrite of Emacs; it replaces Emacs's C and C++ core with Rust.
+Romacs includes some built-in features that required external packages with GNU Emacs.
 My port to Romacs reduced the number of external packages from 334 to 279.
-In contrast, my port to Neomacs retained almost all of my Gnu Emacs packages.
-In this respect, Romacs is different from Neomacs, which seems to strive to be a more faithful port of core Emacs to Rust.
+In contrast, my port to Neomacs retained almost all of my GNU Emacs packages.
+In this respect, Romacs is different from Neomacs, 
+which seems to strive to be a more faithful port of core Emacs to Rust.
 
 Romacs promises to enable GPU and multithreading support.
 Although this package is alpha, I find it stable enough for daily use.
@@ -18,7 +41,20 @@ This deployment includes my customizations and package configurations.
 I am using this on a 2024 MacBook Pro with an M4 chip.
 I spent several hours porting my Emacs32 configuration files to Romacs.
 The packages are managed with `use-package` and the built-in `package.el`.
+
+My configuration includes code to generate a mode line that Romacs lacks out of the box.
+I also include configuration of a tab bar and menu bar.
+They are squished together on the same line at the top of the buffer.
+The menu bar is still buggy.
+
+There are no Romacs pull-down menus on the system toolbar in macOS.
+Nonetheless, you can still access the wonders of the anju package via pop-up menus activated with a mouse click in a buffer.
+Essentially, I have recreated my Emacs home environment inside of Romacs to make it feel like the Gnu Emacs that I love while enjoying the enhanced speed of Romacs.
 I am posting these files to save others time.
+
+If you want a truly fresh restart with Emacs, I recommend focusing first on what is already built into Romacs.
+You might find that you will not need to import that many packages to support your existing workflows
+
 
 # Demonstrations
 
@@ -186,7 +222,7 @@ Search `post-init.el` for these strings.
 | `/opt/homebrew/bin/node`      | Node.js from Homebrew.                                |
 | `/usr/local/texlive/2025`     | TeX Live.                                             |
 
-Also search for `mp312`, which is the name of my Jupyter kernel, and replace it with the name of yours.
+Also search for `mp312`, which is the name of my Jupyter kernel, and replace it with yours.
 
 # Grammar checking sends your text to LanguageTool
 
@@ -221,7 +257,8 @@ In LaTeX buffers, the `C-c f` prefix folds and unfolds sections with my [latex-f
 
 | Version | Date       | Changes                                                                                                          |
 |---------|------------|------------------------------------------------------------------------------------------------------------------|
-| 0.1.0   | 2026-12-30 | First release.                                                                                                   |
+| 0.1.0   | 2026-12-30 | First release. |
+| 0.1.1   | 2026-12-31 | Addition of Giffs to README.md and further edits. |
 
 # Sources of funding
 
