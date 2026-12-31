@@ -6,7 +6,12 @@
 I deploy James Cherti's [minimal-emacs](https://github.com/jamescherti/minimal-emacs.d) for [romacs](https://github.com/romacs-org/romacs).
 
 Romacs is a rewrite of Emacs, replacing C and C++ with Rust.
-This rewrite of Emacs promises to enable GPU and multithreading support.
+It includes some built-in features that required packages with GNU Emacs.
+My port to Romacs reduced the number of external packages from 334 to 279.
+In contrast, my port to Neomacs retained almost all of my Gnu Emacs packages.
+In this respect, Romacs is different from Neomacs, which seems to strive to be a more faithful port of core Emacs to Rust.
+
+Romacs promises to enable GPU and multithreading support.
 Although this package is alpha, I find it stable enough for daily use.
 
 This deployment includes my customizations and package configurations.
@@ -21,7 +26,7 @@ I recorded these GIFs in romacs with the configuration in this repository.
 
 ## Moorhen beside an org-mode file
 
-[Moorhen](https://moorhen.org) displays the crystal structure of T4 lysozyme from Protein Data Bank entry [1LW9](https://www.rcsb.org/structure/1LW9) in the built-in browser of romacs.
+[Moorhen](https://moorhen.org) displays the crystal structure of T4 lysozyme from Protein Data Bank entry [1LW9](https://www.rcsb.org/structure/1LW9) in the built-in browser of Romacs.
 Dragging with the mouse rotates the model.
 The browser needs the `--with-cef` option in the installation command below.
 Moorhen is a separate program and is not included in this repository.
@@ -57,9 +62,20 @@ I installed romacs with curl as follows:
 curl -fsSL https://romacs.org/install.sh | bash -s -- --with-cef --with-mpv
 ```
 
+# Starting Romacs
+
+Enter `romacs` in the terminal or double-click on the icon in the `/Applications` folder.
+
+# Warning
+
+It is not a good idea to open the same document in different flavors of Emacs at the same time.
+
 # Installing this configuration
 
-romacs reads its configuration from `~/.config/romacs`, so clone the repository to that folder.
+This configuration differs from my previous ones in that I switched from using straight to use-package.
+The `:vc` option in the latter package negates the need to continue using straight for package management.
+
+Romacs reads its configuration from `~/.config/romacs`, so clone the repository to that folder.
 If you already have a folder with that name, move it elsewhere first.
 
 ```bash
@@ -71,9 +87,10 @@ Then start romacs by entering `romacs` in the terminal.
 The first start needs an internet connection because it installs 279 packages.
 This took about 4 minutes on my computer.
 Later starts skip this step.
+
 You may see error messages about a missing `~/org-roam` folder and a missing `global.bib` file.
 They do not stop the startup.
-See the section on paths below.
+See below the section on file paths.
 
 Git must be installed beforehand because about 50 of the packages are cloned from sites such as GitHub.
 Several packages also call external programs, such as aspell, fswatch, and ltex-ls-plus.
