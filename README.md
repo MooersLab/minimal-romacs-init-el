@@ -30,6 +30,8 @@ Moorhen is a separate program and is not included in this repository.
 
 ## Folding the sections of a LaTeX file
 
+These demos are using the [atex-fold-subsection](https://github.com/MooersLab/latex-fold-subsection-el) package.
+
 `C-c f 1` shows only the sections, and `C-c f 2` adds the subsections.
 `C-c f n` moves to the next heading, `C-c f t` opens or closes one block, and `C-c f a` shows all of the text again.
 
@@ -43,7 +45,7 @@ Moorhen is a separate program and is not included in this repository.
 
 ## Adding a linked note
 
-`M-x autoslip-roam-insert-next-child` suggests the next folgezettel address, creates the child note, and links the parent and child notes to each other.
+`M-x autoslip-roam-insert-next-child` suggests the next folgezettel address, creates the child note, and links the parent and child notes to each other. [autoslip-roam](https://github.com/MooersLab/autoslip-roam) is my implementation of a folgezettel approach to organizing a zettelkasten. It supports the autogeneration of backlinks. It was inspired by Niklas Luhmann's writings on his use of zettelkastens.
 
 ![Note 1.2b is created as a child of note 1.2, with a link back to its parent.](images/linked-note.gif)
 
@@ -58,7 +60,7 @@ curl -fsSL https://romacs.org/install.sh | bash -s -- --with-cef --with-mpv
 # Installing this configuration
 
 romacs reads its configuration from `~/.config/romacs`, so clone the repository to that folder.
-If you already have a folder with that name, move it to another place first.
+If you already have a folder with that name, move it elsewhere first.
 
 ```bash
 git clone https://github.com/MooersLab/minimal-romacs-init-el.git ~/.config/romacs
@@ -66,7 +68,7 @@ git clone https://github.com/MooersLab/minimal-romacs-init-el.git ~/.config/roma
 
 Then start romacs by entering `romacs` in the terminal.
 
-The first start needs an internet connection because it installs about 270 packages.
+The first start needs an internet connection because it installs 279 packages.
 This took about 4 minutes on my computer.
 Later starts skip this step.
 You may see error messages about a missing `~/org-roam` folder and a missing `global.bib` file.
